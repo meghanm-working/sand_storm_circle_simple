@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Particle System — p5.js</title>
+
+  <!-- FONT (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    
+    <!-- Sidebar with controls -->
+    <aside class="sidebar">
+      <div class="controls">
+
+        <!-- Group sliders -->
+        <div class="control-block">
+          <input type="range" id="hormone_health" min="0" max="100" value="25">
+          <label for="hormone_health">Hormone Health</label>
+        </div>
+
+        <div class="control-block">
+          <input type="range" id="movement" min="0" max="100" value="25">
+          <label for="movement">Movement Level</label>
+        </div>
+
+        <div class="control-block">
+          <input type="range" id="weight" min="0" max="100" value="25">
+          <label for="weight">Weight</label>
+        </div>
+
+        <div class="control-block">
+          <input type="range" id="sleep" min="0" max="100" value="25">
+          <label for="sleep">Sleep</label>
+        </div>
+
+        <!-- Particle settings -->
+        <div class="section">
+          <div class="control-block">
+            <input type="range" id="particle_size" min="1" max="6" value="2" step="0.5">
+            <label for="particle_size">Particle Size</label>
+          </div>
+
+          <div class="control-block">
+            <input type="range" id="particle_volume" min="100" max="10000" value="2000" step="50">
+            <label for="particle_volume">Particle Volume</label>
+          </div>
+        </div>
+
+        <!-- Force slider -->
+        <div class="section">
+          <div class="control-block">
+            <input type="range" id="force_strength" min="0" max="100" value="0">
+            <label for="force_strength">Force Strength</label>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- Canvas -->
+    <main class="canvas-wrap">
+      <div id="p5-container"></div>
+    </main>
+
+  </div>
+
+  <!-- Export button -->
+  <button id="export_canvas_button">Export Canvas</button>
+
+  <!-- p5.js -->
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.6.0/lib/p5.min.js"></script>
+  <script src="sketch.js"></script>
+</body>
+</html>

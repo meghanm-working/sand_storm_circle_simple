@@ -1,0 +1,164 @@
+:root {
+  --sidebar-w: 20%;
+  --bg: #FDF2F0;        /* app background */
+  --sidebar-bg: #ffffff;
+  --text: #39282E;
+  --button-color: #F4A99B;
+  font-family: "Funnel Sans", sans-serif;
+}
+
+/* base */
+* { box-sizing: border-box; }
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: var(--font-family, "Funnel Sans"), sans-serif;
+}
+
+/* app layout */
+.app {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* SIDEBAR */
+.sidebar {
+  /* Use the percentage as a reference but keep a sensible min/max so it never collapses */
+  width: var(--sidebar-w);
+  min-width: 200px;        /* prevents too-narrow sidebar */
+  max-width: 280px;        /* prevents it becoming huge on wide screens */
+  background: var(--sidebar-bg);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  border-right: 1px solid rgba(57,40,46,0.06);
+  overflow-y: auto;
+  overflow-x: hidden;      /* important: prevents horizontal overflow */
+}
+
+/* Controls wrapper — keeps things centred and contained */
+.controls {
+  width: 100%;
+  max-width: 220px;        /* overall control column width */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 30px;
+}
+
+/* Each control (slider + label) */
+.control-block {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 6px 0;
+}
+
+/* Slider: cap width tightly and center it */
+.sidebar .controls .control-block input[type="range"] {
+  /* clamp(min, preferred, max) keeps the slider responsive but bounded */
+  width: clamp(120px, 70%, 160px);
+  max-width: 160px;
+  display: block;
+  margin: 0 auto 6px auto;  /* centre horizontally */
+  height: 6px;              /* visually slim track */
+  background: linear-gradient(90deg,#eee,#ddd);
+  border-radius: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  padding: 0;
+}
+
+/* Additional small defensive rule in case some other stylesheet sets width:100% */
+.sidebar .controls .control-block input[type="range"] { max-width: 160px !important; }
+
+/* Label: keep same width as slider and centred */
+.sidebar .controls .control-block label {
+  width: clamp(120px, 70%, 160px);
+  max-width: 160px;
+  display: block;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text);
+  margin-top: 2px;
+  line-height: 1.2;
+  word-wrap: break-word;
+}
+
+/* Grouped particle controls area (smaller vertical gap but kept centred) */
+.particle-controls {
+  margin-top: 24px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Force checkbox area */
+.force-control {
+  margin-top: 24px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Make the checkbox a little smaller so it doesn't push layout */
+.force-control input[type="checkbox"] {
+  transform: scale(0.95);
+  margin-bottom: 6px;
+}
+
+/* MAIN CANVAS AREA (right side) */
+.canvas-wrap {
+  flex: 1;                   /* fill remaining space — avoids calc() layout bugs */
+  display: flex;
+  align-items: center;       /* vertical center of canvas */
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Export button */
+#export_canvas_button {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 90px;
+  height: 24px;
+  background: var(--button-color);
+  color: #2e1916;
+  border: none;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+#export_canvas_button:active {
+  transform: translateY(1px);
+}
+
+/* small responsive tweak for very narrow viewports */
+@media (max-width: 840px) {
+  .sidebar { min-width: 180px; max-width: 220px; padding: 12px; }
+  .sidebar .controls .control-block input[type="range"],
+  .sidebar .controls .control-block label {
+    width: clamp(100px, 70%, 140px);
+    max-width: 140px;
+  }
+}
